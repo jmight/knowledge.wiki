@@ -2,51 +2,91 @@ Tired of writing shell scripts?
 
 Want to run a custom node package anywhere on your system instead?
 
-Here's how!
+## Setup
 
-1. Create an empty project folder and initialize it
+Create an empty project folder and initialize it:
 ```
-  mkdir my-cool-command
-  cd my-cool-command
-  npm init
-```
-
-2. Create the main package file you selected during initialization, default is index.js
-```
-  touch index.js
+mkdir my-cool-command
+cd my-cool-command
+npm init
 ```
 
-3. Add the following at the top of index.js to tell the operating system to run it with node
+Create the main package file you selected during initialization, default is index.js:
 ```
-  #!/usr/bin/env node
-```
-
-4. Make it do something cool
-```
-  console.log("Hello, super-cool, world!")
+touch index.js
 ```
 
-5. Add a bin field to package.json
+Add the following at the top of index.js to tell the operating system to run it with node:
 ```
-  "bin": {
-    "my-cool-command": "index.js"
-  }
+#!/usr/bin/env node
+```
+
+Make it do something cool:
+```
+console.log("Hello, super-cool, world!")
+```
+
+Add a bin field to package.json:
+```
+"bin": {
+  "my-cool-command": "index.js"
+}
 ```
 Note that this doesn't have to be the name of the project.  You can put whatever you want, for example...
 ```
-  "bin": {
-    "my-super-cool-command": "index.js"
-  }
+"bin": {
+  "my-super-cool-command": "index.js"
+}
 ```
 Or, you could specify multiple commands...
 ```
-  "bin": {
-    "my-cool-command": "index.js",
-    "my-super-cool-command": "another-file.js"
-  }
+"bin": {
+  "my-cool-command": "index.js",
+  "my-super-cool-command": "another-file.js"
+}
 ```
 Whatever you put on the left-hand side, will end up being symlinked as the command(s) you'll type at the CLI to run your package.
 
-6. Install the package globally by running ```npm install -g``` from inside the package directory
+Install the package globally by running ```npm install -g``` from inside the package directory.
 
-7. You can now run ```my-cool-command``` from anywhere.
+You can now run ```my-cool-command``` from anywhere.
+
+## Referencing Source Files
+To create more complex packages, such as one that provides scaffolding for new web-development projects, we'll need to reference or copy source files.
+
+Store all these files in a directory.  I prefer ```/src```.
+```
+mkdir src
+```
+
+To reference the current working directory use ```process.cwd()```.
+```
+const currentDir = process.cwd()
+```
+
+To reference your source files, which will be installed to your global ```node_modules``` directory, use ```__dirname```.
+```
+const sourceDir = `${__dirname}/src`
+```
+
+As of NodeJS v.8.5.0, you can use ```fs.copyFile()``` to easily copy files.
+```
+const fs = require('fs')
+
+const currentDir = process.cwd()
+const sourceDir = `${__dirname}/src`
+
+let fileToCopy = `${sourceDir}/file.js`
+
+fs.copyFile(fileToCopy, sourceDir, (err) => {
+  if (err) throw err
+  console.log(`Created ${fileToCopy}!`)
+})
+
+```
+
+## Uninstalling
+If you're done testing or just don't want the command in your global space anymore, simply uninstall it like any other global node package
+```
+npm uninstall -g my-cool-command
+```
