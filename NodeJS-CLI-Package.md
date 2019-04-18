@@ -47,9 +47,21 @@ Or, you could specify multiple commands...
 ```
 Whatever you put on the left-hand side, will end up being symlinked as the command(s) you'll type at the CLI to run your package.
 
-Install the package globally by running ```npm install -g``` from inside the package directory.
+Install the package globally by running ```npm install -g``` from inside the package directory.  You'll see how the symlinks are created from the output.
+```
+/usr/local/bin/my-cool-command -> /usr/local/lib/node_modules/my-cool-command/index.js
++ my-cool-command@1.0.0
+added 1 package from 1 contributor in 0.069s
+```
 
-You can now run ```my-cool-command``` from anywhere.
+You can now run ```my-cool-command``` from anywhere and will see it when listing global node packages with ```npm ls -g --depth 0```.
+```
+/usr/local/lib
+├── @angular/cli@7.3.6
+├── my-cool-command@1.0.0 -> /Users/john/Projects/my-cool-command
+├── npm@6.9.0
+└── typescript@3.3.4000
+```
 
 ## Referencing Source Files
 To create more complex packages, such as one that provides scaffolding for new web-development projects, we'll need to reference or copy source files.
