@@ -1,4 +1,4 @@
-[test anchor](#uninstall)
+[test anchor](#uninstalling)
 
 Tired of writing shell scripts?
 
