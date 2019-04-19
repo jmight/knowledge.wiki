@@ -76,7 +76,7 @@ To reference the current working directory use ```process.cwd()```.
 const currentDir = process.cwd()
 ```
 
-To reference your source files, which will be installed to your global ```node_modules``` directory, use ```__dirname```.
+To reference your source files, which will be installed to the ```node_modules``` directory, use ```__dirname```.
 ```
 const sourceDir = `${__dirname}/src`
 ```
