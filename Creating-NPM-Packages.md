@@ -1,6 +1,6 @@
 Tired of writing shell scripts?
 
-Want to run a custom node package anywhere on your system instead?
+Learn how to create a custom NPM package that can be run on the command line.
 
 ## Setup
 
