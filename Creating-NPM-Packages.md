@@ -97,6 +97,13 @@ fs.copyFile(fileToCopy, sourceDir, (err) => {
 
 ```
 
+## Publishing
+Publishing your new package is probably the easiest part.
+
+- Create a free account on [npmjs.org](https://www.npmjs.com/)
+- Run ```npm login```
+- Run ```npm publish``` from within your package's top-level directory
+
 ## Uninstalling
 If you're done testing or just don't want the command in your global space anymore, simply uninstall it like any other global node package
 ```
