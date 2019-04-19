@@ -66,7 +66,7 @@ You can now run ```my-cool-command``` from anywhere and will see it when listing
 ## Referencing Source Files
 To create more complex packages, such as one that provides scaffolding for new web-development projects, we'll need to reference or copy source files.
 
-Store all these files in a directory.  I prefer ```/src```.
+Store all these files in a directory, such as ```/src```.
 ```
 mkdir src
 ```
