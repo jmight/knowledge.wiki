@@ -1,3 +1,5 @@
+[test anchor](#uninstall)
+
 Tired of writing shell scripts?
 
 Learn how to create a custom NPM package that can be run on the command line.
