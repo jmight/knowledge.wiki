@@ -43,3 +43,8 @@ mkdir -p shared/{components,directives,mocks,models,pipes}
 ng g m core
 ng g m modules/corp
 ```
+
+## Add Angular Material
+```
+ng add @angular/material
+```
