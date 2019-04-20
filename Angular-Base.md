@@ -50,6 +50,20 @@ ng g m modules/corp
 Install material
 ```
 ng add @angular/material
+ng g m shared/modules/material --flat
 ```
 
-Create ```app/shared/modules/material.module.ts```
+Move custom theme to ```theme.scss```
+```
+@import '~@angular/material/theming';
+
+@include mat-core();
+
+$primary: mat-palette($mat-indigo);
+$accent: mat-palette($mat-pink, A200, A100, A400);
+$warn: mat-palette($mat-red);
+
+$theme: mat-light-theme($primary, $accent, $warn);
+
+@include angular-material-theme($theme);
+```
