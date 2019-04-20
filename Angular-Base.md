@@ -1,7 +1,6 @@
 ## TypeScript Path Aliases
+##### tsconfig.json
 ```
-# top-level tsconfig.json
-
 "baseUrl": "./src",
 "paths": {
   "@app/*": ["app/*"],
@@ -66,4 +65,20 @@ $warn: mat-palette($mat-red);
 $theme: mat-light-theme($primary, $accent, $warn);
 
 @include angular-material-theme($theme);
+```
+
+## Add Flex Layout
+```
+npm i @angular/flex-layout
+```
+##### shared.module.ts
+```
+import { FlexLayoutModule } from '@angular/flex-layout';
+...
+
+@NgModule({
+  ...
+  imports: [ FlexLayoutModule ],
+  ...
+});
 ```
