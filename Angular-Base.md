@@ -1,3 +1,10 @@
+## Modifications
+- Update TS Path Aliases in top-level ```tsconfig.json```
+- ```ng add @angular/material```
+- ```npm i @angular/flex-layout```
+- ```npm i bootstrap``` for bootstrap reset
+- ```npm i @fortawesome/fontawesome-free```
+
 ## TypeScript Path Aliases
 ##### tsconfig.json
 ```
