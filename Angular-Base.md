@@ -46,8 +46,8 @@ ng g m core
 ng g m modules/corp
 ```
 
-## Add Angular Material
-Install material
+## Add Material Design
+Install
 ```
 ng add @angular/material
 ng g m shared/modules/material --flat
