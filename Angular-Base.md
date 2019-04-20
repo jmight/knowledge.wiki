@@ -18,6 +18,25 @@
 ```
 
 ## Folder Structure
+### Small Apps
+```
+src/app
+|-- core
+    |-- auth
+    |-- guards
+    |-- services
+    |-- core.module.ts
+|-- components
+|-- directives
+|-- models
+|-- pages
+|-- app-routing.module.ts
+|-- app.component.*
+|-- app.module.ts
+|-- material.module.ts
+```
+
+### Large Apps
 ```
 src/app
 |-- core
