@@ -30,6 +30,8 @@ src/app
     |-- directives
     |-- mocks
     |-- models
+    |-- modules
+        |-- material.module.ts
     |-- pipes
 |-- app-routing.module.ts
 |-- app.component.*
@@ -45,6 +47,9 @@ ng g m modules/corp
 ```
 
 ## Add Angular Material
+Install material
 ```
 ng add @angular/material
 ```
+
+Create ```app/shared/modules/material.module.ts```
