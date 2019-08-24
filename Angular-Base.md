@@ -1,9 +1,13 @@
 ## Modifications
 - Update TS Path Aliases in top-level ```tsconfig.json```
+- Add stylesheet paths in ```angular.json```
 - ```ng add @angular/material```
 - ```npm i @angular/flex-layout```
 - ```npm i bootstrap``` for bootstrap reset
 - ```npm i @fortawesome/fontawesome-free```
+
+## Create New Angular Project
+```ng new my-new-project```
 
 ## TypeScript Path Aliases
 ##### tsconfig.json
