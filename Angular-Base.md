@@ -7,7 +7,7 @@
 - ```npm i @fortawesome/fontawesome-free```
 
 ## Create New Angular Project
-```ng new my-new-project```
+```ng new my-new-project --style=scss --routing=true```
 
 ## TypeScript Path Aliases
 ##### tsconfig.json
