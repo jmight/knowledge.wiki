@@ -17,6 +17,19 @@
 },
 ```
 
+## Style Sheet Paths
+##### angular.json
+```
+"styles": [
+  "src/styles.scss"
+],
+"stylePreprocessorOptions": {
+  "includePaths": [
+    "src/styles"
+  ]
+},
+```
+
 ## Folder Structure
 ### Small Apps
 ```
