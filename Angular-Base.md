@@ -95,6 +95,7 @@ ng add @angular/material
 ng g m shared/modules/material --flat
 ```
 
+##### shared/modules/material/material.module.ts
 ```
 import { NgModule } from '@angular/core';
 
@@ -156,6 +157,18 @@ import {
 export class MaterialModule { }
 ```
 
+##### app.module.ts
+```
+import { FlexLayoutModule } from '@angular/flex-layout';
+...
+
+@NgModule({
+  ...
+  imports: [ FlexLayoutModule ],
+  ...
+});
+```
+
 Move custom theme to ```theme.scss```
 ```
 @import '~@angular/material/theming';
@@ -175,7 +188,7 @@ $theme: mat-light-theme($primary, $accent, $warn);
 ```
 npm i @angular/flex-layout
 ```
-##### shared.module.ts
+##### app.module.ts
 ```
 import { FlexLayoutModule } from '@angular/flex-layout';
 ...
