@@ -92,7 +92,7 @@ ng g m modules/corp
 Install
 ```
 ng add @angular/material
-ng g m shared/modules/material --flat
+ng g m shared/modules/material/material --flat
 ```
 
 ##### shared/modules/material/material.module.ts
@@ -159,12 +159,12 @@ export class MaterialModule { }
 
 ##### app.module.ts
 ```
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { MaterialModule } from '@shared/modules/material/material.module';
 ...
 
 @NgModule({
   ...
-  imports: [ FlexLayoutModule ],
+  imports: [ MaterialModule ],
   ...
 });
 ```
