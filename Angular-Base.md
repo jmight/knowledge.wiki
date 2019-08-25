@@ -21,6 +21,10 @@
 ```
 
 ## Style Sheet Paths
+Allows using shorter "global" style sheet imports instead of relative ones.
+
+For example, instead of ```@import '../../../styles/vars';``` in a component style sheet, you could instead just use ```@import 'vars'```.
+
 ##### angular.json
 ```
 "styles": [
