@@ -66,7 +66,7 @@ src/app
     |-- services
     |-- core.module.ts
 |-- modules
-    |-- corp
+    |-- client
         |-- components
         |-- pages
         |-- corp.module.ts
@@ -81,14 +81,6 @@ src/app
 |-- app-routing.module.ts
 |-- app.component.*
 |-- app.module.ts
-```
-```
-cd src/app
-mkdir -p core/{auth,components,guards,services} 
-mkdir -p modules/corp/{components,pages}
-mkdir -p shared/{components,directives,mocks,models,pipes}
-ng g m core
-ng g m modules/corp
 ```
 
 ## Add Material Design
@@ -172,19 +164,33 @@ import { MaterialModule } from '@shared/modules/material/material.module';
 });
 ```
 
-Move custom theme to ```theme.scss```
+## Material Custom Themes
+
+##### src/styles/_vars.scss
 ```
 @import '~@angular/material/theming';
 
+$app-primary: mat-palette($mat-blue, A400);
+$app-accent: mat-palette($mat-pink, A200, A100, A400);
+$app-warn: mat-palette($mat-red);
+
+$primary: mat-color($app-primary);
+$accent: mat-color($app-accent);
+$warn: mat-color($app-warn);
+
+$text: rgb(33, 37, 41);
+$background: rgb(210,210,210);
+```
+
+##### src/styles.scss
+```
+@import 'vars';
+
 @include mat-core();
 
-$primary: mat-palette($mat-indigo);
-$accent: mat-palette($mat-pink, A200, A100, A400);
-$warn: mat-palette($mat-red);
+$app-theme: mat-light-theme($app-primary, $app-accent, $app-warn);
 
-$theme: mat-light-theme($primary, $accent, $warn);
-
-@include angular-material-theme($theme);
+@include angular-material-theme($app-theme);
 ```
 
 ## Add Flex Layout
