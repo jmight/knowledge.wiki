@@ -1,15 +1,24 @@
-## Modifications
-- Update TS Path Aliases in top-level ```tsconfig.json```
-- Add stylesheet paths in ```angular.json```
-- ```ng add @angular/material```
-- ```npm i @angular/flex-layout```
-- ```npm i bootstrap``` for bootstrap reset
-- ```npm i @fortawesome/fontawesome-free```
+## Setup New Angular Project
+Create new project
+```
+ng new my-new-project --style=scss --routing
+```
 
-## Create New Angular Project
-```ng new my-new-project --style=scss --routing```
+Install FlexLayout, Bootstrap (for Bootstrap Reset), and FontAwesome
+```
+npm i @angular/flex-layout bootstrap @fortawesome/fontawesome-free
+```
 
-## TypeScript Path Aliases
+Install Angular Material
+```
+ng add @angular/material
+```
+
+## Path Aliases
+
+Allow for shorter "global" paths instead of needing to use relative ones.
+
+### TypeScript
 ##### tsconfig.json
 ```
 "baseUrl": "./src",
@@ -20,11 +29,7 @@
 },
 ```
 
-## Style Sheet Paths
-Allows using shorter "global" style sheet imports instead of relative ones.
-
-For example, instead of ```@import '../../../styles/vars';``` in a component style sheet, you could instead just use ```@import 'vars'```.
-
+### Style Sheets
 ##### angular.json
 ```
 "styles": [
@@ -37,56 +42,9 @@ For example, instead of ```@import '../../../styles/vars';``` in a component sty
 },
 ```
 
-## Folder Structure
-### Small Apps
+## Configure Material Design
+### Shared Material Module
 ```
-src/app
-|-- core
-    |-- auth
-    |-- guards
-    |-- services
-    |-- core.module.ts
-|-- components
-|-- directives
-|-- models
-|-- pages
-|-- app-routing.module.ts
-|-- app.component.*
-|-- app.module.ts
-|-- material.module.ts
-```
-
-### Large Apps
-```
-src/app
-|-- core
-    |-- auth
-    |-- components
-    |-- guards
-    |-- services
-    |-- core.module.ts
-|-- modules
-    |-- client
-        |-- components
-        |-- pages
-        |-- client.module.ts
-|-- shared
-    |-- components
-    |-- directives
-    |-- mocks
-    |-- models
-    |-- modules
-        |-- material.module.ts
-    |-- pipes
-|-- app-routing.module.ts
-|-- app.component.*
-|-- app.module.ts
-```
-
-## Add Material Design
-Install
-```
-ng add @angular/material
 ng g m shared/modules/material/material --flat
 ```
 
@@ -152,19 +110,7 @@ import {
 export class MaterialModule { }
 ```
 
-##### app.module.ts
-```
-import { MaterialModule } from '@shared/modules/material/material.module';
-...
-
-@NgModule({
-  ...
-  imports: [ MaterialModule ],
-  ...
-});
-```
-
-## Material Custom Themes
+### Custom Material themes
 
 ##### src/styles/_vars.scss
 ```
@@ -193,18 +139,67 @@ $app-theme: mat-light-theme($app-primary, $app-accent, $app-warn);
 @include angular-material-theme($app-theme);
 ```
 
-## Add Flex Layout
-```
-npm i @angular/flex-layout
-```
+## Update App Module
 ##### app.module.ts
 ```
-import { FlexLayoutModule } from '@angular/flex-layout';
+import { ReactiveFormsModule } from '@angular/forms'
+import { FlexLayoutModule } from '@angular/flex-layout'
+import { MaterialModule } from '@shared/modules/material/material.module'
 ...
 
 @NgModule({
   ...
-  imports: [ FlexLayoutModule ],
+  imports: [
+    ReactiveFormsModule,
+    FlexLayoutModule,
+    MaterialModule
+  ],
   ...
-});
+})
+```
+
+## Folder Structure
+### Small Apps
+```
+src/app
+|-- core
+    |-- auth
+    |-- guards
+    |-- services
+    |-- core.module.ts
+|-- components
+|-- directives
+|-- models
+|-- pages
+|-- app-routing.module.ts
+|-- app.component.*
+|-- app.module.ts
+|-- material.module.ts
+```
+
+### Large Apps
+```
+src/app
+|-- core
+    |-- auth
+    |-- components
+    |-- guards
+    |-- services
+    |-- core.module.ts
+|-- modules
+    |-- client
+        |-- components
+        |-- pages
+        |-- client.module.ts
+|-- shared
+    |-- components
+    |-- directives
+    |-- mocks
+    |-- models
+    |-- modules
+        |-- material.module.ts
+    |-- pipes
+|-- app-routing.module.ts
+|-- app.component.*
+|-- app.module.ts
 ```
