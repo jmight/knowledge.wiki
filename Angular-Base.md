@@ -69,7 +69,7 @@ src/app
     |-- client
         |-- components
         |-- pages
-        |-- corp.module.ts
+        |-- client.module.ts
 |-- shared
     |-- components
     |-- directives
