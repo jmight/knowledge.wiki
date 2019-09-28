@@ -140,21 +140,36 @@ $app-theme: mat-light-theme($app-primary, $app-accent, $app-warn);
 
 ## Update App Module
 ##### app.module.ts
-```
-import { ReactiveFormsModule } from '@angular/forms'
+```typescript
+import { NgModule } from '@angular/core'
+
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations'
+import { BrowserModule } from '@angular/platform-browser'
 import { FlexLayoutModule } from '@angular/flex-layout'
+import { ReactiveFormsModule } from '@angular/forms'
+
+import { AppRoutingModule } from './app-routing.module'
+import { AppComponent } from './app.component'
+
 import { MaterialModule } from '@shared/modules/material/material.module'
-...
+
 
 @NgModule({
-  ...
+  declarations: [
+    AppComponent
+  ],
   imports: [
-    ReactiveFormsModule,
+    BrowserAnimationsModule,
+    BrowserModule,
     FlexLayoutModule,
+    ReactiveFormsModule,
+    AppRoutingModule,
     MaterialModule
   ],
-  ...
+  providers: [],
+  bootstrap: [AppComponent]
 })
+export class AppModule { }
 ```
 
 ## Folder Structure
