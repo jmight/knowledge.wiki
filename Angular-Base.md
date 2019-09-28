@@ -24,8 +24,7 @@ Allow for shorter "global" paths instead of needing to use relative ones.
 "baseUrl": "./src",
 "paths": {
   "@app/*": ["app/*"],
-  "@shared/*": ["app/shared/*"],
-  ...
+  "@shared/*": ["app/shared/*"]
 },
 ```
 
